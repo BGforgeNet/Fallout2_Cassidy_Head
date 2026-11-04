@@ -3,7 +3,7 @@
 set -xeu -o pipefail
 
 DAT3_VERSION="v0.11.1"
-IPSDOC_VERSION="v0.3.0"
+IPSDOC_VERSION="v0.4.0"
 # Cassidy's English dialog, from the Unofficial Patch: lip sync reads each line's text from it.
 MSG_URL="https://raw.githubusercontent.com/BGforgeNet/Fallout2_Unofficial_Patch/89775d461e36a3ba153eda3010b87735650cbb7a/data/text/english/dialog/vccasidy.msg"
 # zlib level for every .dat: 6 packs in under half the time of 9, for archives about 1% larger.
