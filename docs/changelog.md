@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## Version 2.1
 
 - Adam Dravean's voice: lip sync of 10 lines made again with the current generator, with small timing changes.
 - Joey Bracken's voice: lip sync made with ipsdoc 0.4.0, with small timing changes in 22 lines.
