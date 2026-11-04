@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Adam Dravean's voice: lip sync of 10 lines made again with the current generator, with small timing changes.
+
 ## Version 2
 
 - New lip sync for both voices, generated from each line's sound and text.
