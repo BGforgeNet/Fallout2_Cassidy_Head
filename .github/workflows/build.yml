@@ -1,31 +1,40 @@
 name: build
 
-on: [push]
+on:
+  push:
+  pull_request:
+
+env:
+  MOD_NAME: cassidy # as in extra/package.sh
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    if: github.actor != 'bgforge-hive' && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: ShellCheck
+        uses: ludeeus/action-shellcheck@00cae500b08a931fb5698e11e79bfbd38e612a38 # 2.0.0
 
       - name: Build and package
         run: ./extra/package.sh
 
       - name: Upload artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: "!startsWith(github.ref, 'refs/tags/')"
         with:
-          name: cassidy.zip
-          path: cassidy*.dat
-          compression-level: 0
+          compression-level: 0 # the .dat files are compressed already
+          name: ${{ env.MOD_NAME }}.zip
+          path: ${{ env.MOD_NAME }}*.dat
           if-no-files-found: error
 
       - name: Release
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         if: startsWith(github.ref, 'refs/tags/')
         with:
-          files: |
-            cassidy*.dat
+          files: ${{ env.MOD_NAME }}*.dat
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
